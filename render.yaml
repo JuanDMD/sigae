@@ -1,0 +1,22 @@
+# Despliegue del backend en Render (https://render.com) como "Blueprint".
+# Las variables marcadas con sync: false se escriben en el panel de Render.
+services:
+  - type: web
+    name: sigae-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/salud
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: QR_SECRET
+        generateValue: true
+      - key: QR_VIGENCIA_SEGUNDOS
+        value: "30"

@@ -1,0 +1,17 @@
+# Opcional: PostgreSQL local para desarrollo (requiere Docker Desktop).
+# Alternativa sin Docker: crear una base gratuita en https://neon.tech o https://supabase.com
+services:
+  db:
+    image: postgres:17
+    container_name: sigae-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sigae
+    ports:
+      - "5432:5432"
+    volumes:
+      - sigae-data:/var/lib/postgresql/data
+
+volumes:
+  sigae-data:

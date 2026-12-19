@@ -1,0 +1,54 @@
+{
+  "name": "sigae-desktop",
+  "version": "1.0.0",
+  "description": "SIGAE - Puesto de control de accesos (Electron + React)",
+  "author": "Equipo SIGAE - CUN",
+  "private": true,
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n vite,electron \"vite --host 127.0.0.1 --port 5174 --strictPort\" \"wait-on tcp:127.0.0.1:5174 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5174 electron .\"",
+    "build": "tsc -p tsconfig.json && vite build",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "html5-qrcode": "^2.3.8",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "wait-on": "^9.5.1"
+  },
+  "build": {
+    "appId": "co.edu.cun.sigae.desktop",
+    "productName": "SIGAE Control",
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "portable": {
+      "artifactName": "SIGAE-Control-${version}-portable.exe"
+    }
+  }
+}

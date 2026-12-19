@@ -1,0 +1,45 @@
+# Dependencias
+node_modules/
+
+# Compilados
+dist/
+test-dist/
+build/
+release/
+web-build/
+*.tsbuildinfo
+
+# Base de datos local de desarrollo (npm run db:local)
+.db-local/
+
+# Expo / Android / iOS
+.expo/
+mobile/android/
+mobile/ios/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+expo-env.d.ts
+
+# Variables de entorno (NUNCA subir secretos)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Ejecutables: se publican en GitHub Releases, no en el código
+*.exe
+*.apk
+*.aab
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+npm-debug.log*
+yarn-error.log*
