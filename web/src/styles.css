@@ -35,13 +35,21 @@ a { color: var(--primario); }
 .contenido { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
 
+.grid-2 > * { min-width: 0; }
+/* Usuarios: la tabla (con estado y botón) necesita más espacio que el formulario. */
+.grid-usuarios { grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); }
+@media (max-width: 900px) { .grid-usuarios { grid-template-columns: 1fr; } }
+.grid-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+
 .tarjeta {
   background: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: 10px;
   padding: 1.25rem;
   margin-bottom: 1rem;
+  overflow-x: auto; /* una tabla ancha se desplaza dentro de su tarjeta en vez de desbordarla */
 }
+td button { white-space: nowrap; }
 
 label { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.75rem; font-size: 0.9rem; flex: 1; }
 label.check { flex-direction: row; align-items: center; display: inline-flex; margin-right: 1rem; }
@@ -76,6 +84,16 @@ th { color: var(--tenue); font-weight: 600; }
 .etiqueta { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem; background: #e7ebf5; }
 .etiqueta.ok { background: #dff3e8; color: var(--ok); }
 .etiqueta.mal { background: #fbe3e0; color: var(--mal); }
+
+tr.inactivo td { opacity: 0.55; }
+tr.inactivo td:last-child { opacity: 1; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.kpi { border: 1px solid var(--borde); border-radius: 8px; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.kpi strong { font-size: 1.6rem; }
+.kpi span { color: var(--tenue); font-size: 0.8rem; }
+.kpi.ok strong { color: var(--ok); }
+.kpi.mal strong { color: var(--mal); }
 
 .tenue { color: var(--tenue); }
 .error, .texto-error { color: var(--mal); }
