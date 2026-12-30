@@ -1,50 +1,27 @@
-import { useEffect, useRef, useState } from 'react';
-import { api } from '../services/api';
 import type { RegistroAcceso } from '../services/types';
 import { formatoFecha } from './Mensaje';
 
 interface Props {
-  eventoId: string;
-  /** Se llama cuando llegan accesos nuevos (para refrescar la ocupación de las zonas). */
-  onNuevosRegistros: () => void;
+  /** Registros ya consultados (el más reciente primero). */
+  registros: RegistroAcceso[];
+  /** Cuántos mostrar en la tabla. */
+  maximo?: number;
 }
 
-/** Bitácora de auditoría en tiempo casi real (consulta la API cada 5 segundos). */
-export default function BitacoraPanel({ eventoId, onNuevosRegistros }: Props) {
-  const [registros, setRegistros] = useState<RegistroAcceso[]>([]);
-  const ultimoId = useRef<string | null>(null);
-
-  useEffect(() => {
-    let activo = true;
-    const consultar = () =>
-      api
-        .bitacora(eventoId, 30)
-        .then((datos) => {
-          if (!activo) return;
-          setRegistros(datos);
-          const nuevoUltimo = datos[0]?.id ?? null;
-          if (ultimoId.current !== null && nuevoUltimo !== ultimoId.current) onNuevosRegistros();
-          ultimoId.current = nuevoUltimo;
-        })
-        .catch(() => undefined);
-    void consultar();
-    const intervalo = setInterval(consultar, 5000);
-    return () => {
-      activo = false;
-      clearInterval(intervalo);
-    };
-  }, [eventoId, onNuevosRegistros]);
+/** Bitácora de auditoría. La consulta cada 5 segundos la hace el hook useBitacora. */
+export default function BitacoraPanel({ registros, maximo = 30 }: Props) {
+  const visibles = registros.slice(0, maximo);
 
   return (
     <section className="tarjeta">
       <h3>Bitácora de accesos <small className="tenue">(se actualiza cada 5 s)</small></h3>
-      {registros.length === 0 && <p className="tenue">Sin movimientos todavía.</p>}
+      {visibles.length === 0 && <p className="tenue">Sin movimientos todavía.</p>}
       <table>
         <thead>
           <tr><th>Fecha</th><th>Zona</th><th>Movimiento</th><th>Titular</th><th>Resultado</th><th>Operador</th></tr>
         </thead>
         <tbody>
-          {registros.map((r) => (
+          {visibles.map((r) => (
             <tr key={r.id}>
               <td>{formatoFecha(r.fecha)}</td>
               <td>{r.zona}</td>

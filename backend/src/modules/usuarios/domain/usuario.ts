@@ -26,3 +26,19 @@ export interface NuevoUsuario {
 export function normalizarEmail(email: string): string {
   return email.trim().toLowerCase();
 }
+
+/**
+ * Regla de negocio: nadie puede desactivar su propia cuenta. Así el sistema nunca se queda
+ * sin un administrador que pueda volver a activar a los demás.
+ * Devuelve el motivo del rechazo, o null si el cambio está permitido.
+ */
+export function validarCambioDeEstado(
+  solicitanteId: string,
+  usuarioId: string,
+  activo: boolean,
+): string | null {
+  if (!activo && solicitanteId === usuarioId) {
+    return 'No puede desactivar su propia cuenta';
+  }
+  return null;
+}

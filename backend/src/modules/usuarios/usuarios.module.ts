@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { CambiarEstadoUsuarioUseCase } from './application/cambiar-estado-usuario.use-case';
 import { CrearUsuarioUseCase } from './application/crear-usuario.use-case';
 import { ListarUsuariosUseCase } from './application/listar-usuarios.use-case';
 import { PASSWORD_HASHER } from './domain/password-hasher.port';
@@ -12,6 +13,7 @@ import { UsuariosController } from './presentation/usuarios.controller';
   providers: [
     CrearUsuarioUseCase,
     ListarUsuariosUseCase,
+    CambiarEstadoUsuarioUseCase,
     // Inversión de dependencias: el puerto (Symbol) se enlaza a su adaptador concreto.
     { provide: USUARIO_REPOSITORY, useClass: PgUsuarioRepository },
     { provide: PASSWORD_HASHER, useClass: BcryptPasswordHasher },

@@ -59,6 +59,14 @@ export class PgUsuarioRepository implements UsuarioRepository {
     return rows.map(aDominio);
   }
 
+  async cambiarEstado(id: string, activo: boolean): Promise<Usuario | null> {
+    const { rows } = await this.pool.query<FilaUsuario>(
+      `UPDATE usuarios SET activo = $2 WHERE id = $1 RETURNING ${COLUMNAS}`,
+      [id, activo],
+    );
+    return rows[0] ? aDominio(rows[0]) : null;
+  }
+
   async crear(d: NuevoUsuario): Promise<Usuario> {
     try {
       const { rows } = await this.pool.query<FilaUsuario>(

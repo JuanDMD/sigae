@@ -61,6 +61,8 @@ export const api = {
   listarUsuarios: () => solicitar<Usuario[]>('/usuarios'),
   crearUsuario: (datos: { nombre: string; email: string; documento?: string; password: string; rol: Rol }) =>
     enviar<Usuario>('POST', '/usuarios', datos),
+  cambiarEstadoUsuario: (id: string, activo: boolean) =>
+    enviar<Usuario>('PATCH', `/usuarios/${id}/estado`, { activo }),
 
   listarEventos: () => solicitar<Evento[]>('/eventos'),
   obtenerEvento: (id: string) => solicitar<Evento & { zonas: Zona[] }>(`/eventos/${id}`),

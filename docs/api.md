@@ -11,6 +11,7 @@ Todas las rutas, excepto las marcadas como **pública**, requieren la cabecera
 | GET | `/auth/perfil` | cualquiera | Usuario de la sesión | Web, móvil |
 | GET | `/usuarios` | ADMIN | Lista de usuarios | Web |
 | POST | `/usuarios` | ADMIN | `{nombre, email, documento?, password, rol}` | Web |
+| PATCH | `/usuarios/:id/estado` | ADMIN | `{activo: boolean}` → usuario actualizado. Un usuario inactivo no puede iniciar sesión; nadie puede desactivar su propia cuenta (400) | Web |
 | GET | `/eventos` | cualquiera | Lista de eventos | Todos |
 | GET | `/eventos/:id` | cualquiera | Evento con sus zonas y su ocupación | Web |
 | POST | `/eventos` | ADMIN | `{nombre, lugar, descripcion?, fechaInicio, fechaFin, aforo}` | Web |

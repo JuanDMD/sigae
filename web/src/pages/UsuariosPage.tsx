@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import Mensaje, { textoError } from '../components/Mensaje';
+import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import type { Rol, Usuario } from '../services/types';
 
@@ -9,6 +10,8 @@ export default function UsuariosPage() {
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [form, setForm] = useState(vacio);
   const [error, setError] = useState<string | null>(null);
+  const [errorTabla, setErrorTabla] = useState<string | null>(null);
+  const { usuario: yo } = useAuth();
 
   const cargar = () => api.listarUsuarios().then(setUsuarios).catch((e) => setError(textoError(e)));
   useEffect(() => {
@@ -27,24 +30,53 @@ export default function UsuariosPage() {
     }
   }
 
+  async function cambiarEstado(u: Usuario) {
+    const activar = !u.activo;
+    if (!activar && !confirm(`¿Desactivar a ${u.nombre}? No podrá iniciar sesión hasta que lo vuelva a activar.`)) {
+      return;
+    }
+    setErrorTabla(null);
+    try {
+      await api.cambiarEstadoUsuario(u.id, activar);
+      await cargar();
+    } catch (err) {
+      setErrorTabla(textoError(err));
+    }
+  }
+
   return (
     <>
       <h2>Usuarios</h2>
-      <div className="grid-2">
+      <div className="grid-2 grid-usuarios">
         <section className="tarjeta">
+          <Mensaje error={errorTabla} />
           <table>
             <thead>
-              <tr><th>Nombre</th><th>Correo</th><th>Documento</th><th>Rol</th></tr>
+              <tr><th>Nombre</th><th>Correo</th><th>Documento</th><th>Rol</th><th>Estado</th><th /></tr>
             </thead>
             <tbody>
-              {usuarios.map((u) => (
-                <tr key={u.id}>
-                  <td>{u.nombre}</td>
-                  <td>{u.email}</td>
-                  <td>{u.documento ?? '—'}</td>
-                  <td><span className="etiqueta">{u.rol}</span></td>
-                </tr>
-              ))}
+              {usuarios.map((u) => {
+                const esYo = u.id === yo?.id;
+                return (
+                  <tr key={u.id} className={u.activo ? '' : 'inactivo'}>
+                    <td>{u.nombre}</td>
+                    <td>{u.email}</td>
+                    <td>{u.documento ?? '—'}</td>
+                    <td><span className="etiqueta">{u.rol}</span></td>
+                    <td><span className={`etiqueta ${u.activo ? 'ok' : 'mal'}`}>{u.activo ? 'ACTIVO' : 'INACTIVO'}</span></td>
+                    <td>
+                      <button
+                        className="secundario"
+                        onClick={() => cambiarEstado(u)}
+                        disabled={esYo && u.activo}
+                        title={esYo && u.activo ? 'No puede desactivar su propia cuenta' : undefined}
+                      >
+                        {u.activo ? 'Desactivar' : 'Activar'}
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </section>
