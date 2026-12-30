@@ -7,7 +7,9 @@
     "userInterfaceStyle": "light",
     "android": {
       "package": "co.edu.cun.sigae",
-      "permissions": ["android.permission.CAMERA"],
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "ios": {
@@ -31,6 +33,11 @@
           }
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d7a0df44-0812-437a-b007-a9da7301451d"
+      }
+    }
   }
 }

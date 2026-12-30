@@ -6,7 +6,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://CAMBIAR-POR-SU-BACKEND.onrender.com/api"
+        "EXPO_PUBLIC_API_URL": "https://sigae-api-mmpb.onrender.com/api"
       }
     },
     "production": {}
